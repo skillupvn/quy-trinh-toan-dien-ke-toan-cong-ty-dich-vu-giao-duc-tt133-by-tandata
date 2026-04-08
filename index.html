@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quy Trình Kế Toán Giáo Dục TT133</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      /* Reset & Base Styles for A4/Word Document Look */
+      body {
+        font-family: 'Times New Roman', Times, serif;
+        line-height: 1.5;
+        color: #000;
+        background-color: #fff;
+        max-width: 210mm; /* A4 width */
+        margin: 0 auto;
+        padding: 20mm; /* A4 margins */
+        box-sizing: border-box;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: Arial, Helvetica, sans-serif; /* Headings often sans-serif in docs */
+        color: #0f27ad; /* Primary Green */
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        font-weight: bold;
+      }
+
+      h1 {
+        font-size: 24pt;
+        text-transform: uppercase;
+        text-align: center;
+        border-bottom: 2px solid #1826aa;
+        padding-bottom: 10px;
+        margin-top: 0;
+      }
+
+      h2 {
+        font-size: 16pt;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        margin-top: 30px;
+      }
+
+      h3 {
+        font-size: 14pt;
+        color: #333;
+        margin-top: 20px;
+      }
+
+      p,
+      li,
+      td,
+      th {
+        font-size: 12pt;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 11pt;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background-color: #183cb3;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      /* Print Button */
+      .print-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #1423af;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        z-index: 1000;
+        text-decoration: none;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      @media print {
+        .print-btn {
+          display: none;
+        }
+        body {
+          padding: 0;
+          margin: 0;
+        }
+      }
+
+      /* Cover Page */
+      .cover-page {
+        text-align: center;
+        padding: 50px 0;
+        border: 5px double #2319b4;
+        margin-bottom: 40px;
+        background: linear-gradient(to bottom, #f0f9f0 0%, #ffffff 100%);
+      }
+
+      .cover-logo {
+        font-size: 80px;
+        margin-bottom: 20px;
+      }
+
+      .cover-title {
+        font-size: 28pt;
+        color: #0e1abe;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+
+      .cover-subtitle {
+        font-size: 16pt;
+        color: #f9a825; /* Primary Yellow/Gold */
+        font-weight: bold;
+        margin-bottom: 30px;
+      }
+
+      .cover-details {
+        font-size: 13pt;
+        color: #333;
+        margin: 20px auto;
+        max-width: 80%;
+        line-height: 1.6;
+        border-top: 1px solid #150aa5;
+        border-bottom: 1px solid #0b0da3;
+        padding: 20px 0;
+      }
+
+      .cover-version {
+        font-size: 12pt;
+        margin-top: 50px;
+        color: #666;
+      }
+
+      /* Table of Contents */
+      .toc {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border: 1px solid #ddd;
+        margin-bottom: 40px;
+      }
+
+      .toc h2 {
+        text-align: center;
+        margin-top: 0;
+        border-bottom: none;
+        color: #1a1899;
+      }
+
+      .toc-item {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: baseline;
+      }
+
+      .toc-title {
+        font-weight: bold;
+        color: #333;
+        flex-shrink: 0;
+      }
+
+      .toc-dots {
+        flex-grow: 1;
+        border-bottom: 1px dotted #999;
+        margin: 0 5px;
+      }
+
+      .toc-page {
+        flex-shrink: 0;
+      }
+
+      /* Checklist */
+      .checklist-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 5px;
+      }
+
+      .checklist-box {
+        min-width: 18px;
+        height: 18px;
+        border: 2px solid #0b1aa1;
+        margin-right: 10px;
+        margin-top: 3px;
+        background-color: white;
+        display: inline-block;
+      }
+
+      /* Alerts & Boxes */
+      .alert-box {
+        border: 1px solid;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 4px;
+      }
+
+      .alert-red {
+        border-color: #d32f2f;
+        background-color: #ffebee;
+        color: #c62828;
+      }
+
+      .alert-yellow {
+        border-color: #f9a825;
+        background-color: #fffde7;
+        color: #885e09; /* Darker yellow for text */
+      }
+
+      .special-note {
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      /* Timeline */
+      .timeline-table th {
+        background-color: #0f36b4;
+      }
+      .timeline-row:nth-child(even) {
+        background-color: #f1f8e9;
+      }
+
+      /* Flowchart Text */
+      .flowchart {
+        text-align: center;
+        font-weight: bold;
+        color: #2e7d32;
+        margin: 20px 0;
+        padding: 15px;
+        border: 2px dashed #3d26c2;
+        background-color: #f9fff9;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        font-size: 10pt;
+        color: #777;
+        margin-top: 50px;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+      }
+    </style>
+  </head>
+  <body style="">
+    <button class="print-btn" onclick="window.print()">🖨️ In Tài Liệu</button>
+
+    <!-- Trang Bìa -->
+    <div class="cover-page">
+      <div class="cover-logo">🎓</div>
+      <div class="cover-title">BỘ QUY TRÌNH KẾ TOÁN TOÀN DIỆN<br>THEO TT133/2016/TT-BTC</div>
+      <div class="cover-subtitle">CÔNG TY DỊCH VỤ GIÁO DỤC</div>
+
+      <div class="cover-details">
+        <p><strong>Hướng dẫn đầy đủ cho người mới bắt đầu</strong></p>
+        <p style="margin-top: 10px"><strong>Áp dụng cho các hoạt động:</strong></p>
+        <ul style="list-style-type: none; padding: 0">
+          <li>Dạy Cờ vua | Toán tư duy | Tiếng Anh giao tiếp | Mỹ thuật</li>
+          <li>Cho thuê phòng Workshop</li>
+          <li>Bán Văn phòng phẩm &amp; Sách vở</li>
+          <li>Bán Ứng dụng phần mềm (App)</li>
+        </ul>
+      </div>
+
+      <div class="cover-version">
+        <p><strong>Phiên bản V1.0 – Năm 2026</strong></p>
+      </div>
+    </div>
+
+    <!-- Mục Lục -->
+    <div class="toc">
+      <h2>MỤC LỤC</h2>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 1: TỔNG QUAN &amp; ĐẶC THÙ NGÀNH GIÁO DỤC</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 2: GIAI ĐOẠN 1 – THIẾT LẬP HỆ THỐNG BAN ĐẦU</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 3: GIAI ĐOẠN 2 – NGHIỆP VỤ HÀNG NGÀY</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 4: GIAI ĐOẠN 3 – CÔNG VIỆC HÀNG THÁNG</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 5: GIAI ĐOẠN 4 – KÊ KHAI THUẾ THEO QUÝ</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 6: GIAI ĐOẠN 5 – QUYẾT TOÁN CUỐI NĂM</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 7: TIMELINE LỊCH KẾ TOÁN 12 THÁNG</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 8: CHECKLIST BỘ HỒ SƠ THEO LOẠI HOẠT ĐỘNG</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 9: HỆ THỐNG TÀI KHOẢN ĐẶC THÙ (TT133)</span><span class="toc-dots"></span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-title">PHẦN 10: CẨM NANG PHÒNG TRÁNH SAI LẦM</span><span class="toc-dots"></span>
+      </div>
+    </div>
+
+    <!-- PHẦN 1 -->
+    <h2>PHẦN 1: TỔNG QUAN &amp; ĐẶC THÙ NGÀNH GIÁO DỤC</h2>
+    <p>
+      Căn cứ pháp lý: Thông tư 133/2016/TT-BTC, Luật Quản lý thuế 2019, Nghị định 123/2020/NĐ-CP, Luật Thuế GTGT 2024.
+    </p>
+
+    <div class="alert-box alert-yellow">
+      <span class="special-note">⚠️ ĐẶC ĐIỂM QUAN TRỌNG VỀ THUẾ GTGT:</span>
+      <ul>
+        <li>
+          <strong>Dịch vụ DẠY HỌC</strong> (Cờ vua, Toán, Tiếng Anh, Mỹ thuật):
+          <strong>KHÔNG CHỊU THUẾ GTGT</strong> (Theo Điều 5 Luật Thuế GTGT 2024).
+        </li>
+        <li><strong>Cho thuê phòng Workshop:</strong> CHỊU THUẾ GTGT <strong>10%</strong>.</li>
+        <li><strong>Bán VPP, sách vở:</strong> CHỊU THUẾ GTGT <strong>5% hoặc 10%</strong>.</li>
+        <li><strong>Bán Ứng dụng phần mềm:</strong> CHỊU THUẾ GTGT <strong>10%</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="alert-box alert-red">
+      <strong>🔴 CẢNH BÁO QUAN TRỌNG:</strong> Khi xuất hóa đơn cho dịch vụ dạy học (không chịu thuế), tại dòng thuế
+      suất phải ghi/chọn là <strong>"KCT" (Không chịu thuế)</strong>. Tuyệt đối không để trống hoặc ghi 0%.
+    </div>
+
+    <h3>Bảng phân loại doanh thu đặc thù</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%">Loại Doanh Thu</th>
+          <th style="width: 35%">Nguồn phát sinh</th>
+          <th style="width: 20%">Thuế suất GTGT</th>
+          <th style="width: 20%">Tài khoản DT (TT133)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. DT Dạy học</strong></td>
+          <td>Học phí các môn năng khiếu</td>
+          <td><strong>KCT</strong> (Không chịu thuế)</td>
+          <td>TK 5113</td>
+        </tr>
+        <tr>
+          <td><strong>2. DT Cho thuê</strong></td>
+          <td>Cho thuê phòng Workshop, địa điểm</td>
+          <td><strong>10%</strong></td>
+          <td>TK 5113</td>
+        </tr>
+        <tr>
+          <td><strong>3. DT Bán hàng</strong></td>
+          <td>Bán sách, vở, dụng cụ, phụ liệu</td>
+          <td><strong>5% - 10%</strong></td>
+          <td>TK 5111</td>
+        </tr>
+        <tr>
+          <td><strong>4. DT Phần mềm</strong></td>
+          <td>Bán License App, phần mềm học tập</td>
+          <td><strong>10%</strong></td>
+          <td>TK 5113 / 5111</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 2 -->
+    <h2>PHẦN 2: GIAI ĐOẠN 1 – THIẾT LẬP HỆ THỐNG BAN ĐẦU</h2>
+    <p>Giai đoạn này chỉ thực hiện một lần khi bắt đầu hoạt động hoặc khi rà soát lại hệ thống.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%">STT</th>
+          <th style="width: 20%">Task</th>
+          <th style="width: 30%">Mô tả &amp; Checklist hồ sơ</th>
+          <th style="width: 15%">Hạn hoàn thành</th>
+          <th style="width: 30%">Hướng dẫn người mới</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1.1</td>
+          <td><strong>Đăng ký thuế &amp; Mua CKS</strong></td>
+          <td>
+            Đăng ký MST doanh nghiệp và mua chữ ký số (Token).<br>
+            <strong>Checklist:</strong><br>
+            <div class="checklist-item"><span class="checklist-box"></span> Giấy CN ĐKKD</div>
+            <div class="checklist-item"><span class="checklist-box"></span> CCCD người đại diện</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Hợp đồng mua CKS</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Tờ khai 01-ĐK-TCT</div>
+          </td>
+          <td>10 ngày từ cấp ĐKKD</td>
+          <td>
+            Liên hệ các nhà mạng (Viettel, VNPT, BKAV...). Cài đặt phần mềm ký số và đăng ký tài khoản thuế điện tử
+            (etax).
+          </td>
+        </tr>
+        <tr>
+          <td>1.2</td>
+          <td><strong>Đăng ký hoạt động giáo dục (ĐẶC THÙ)</strong></td>
+          <td>
+            Đăng ký với Sở GDĐT hoặc Sở LĐTBXH để đủ điều kiện miễn thuế GTGT.<br>
+            <strong>Checklist:</strong><br>
+            <div class="checklist-item"><span class="checklist-box"></span> Hồ sơ đăng ký hoạt động</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Giấy phép ĐKKD có ngành GD</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Chương trình đào tạo</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Danh sách/Hồ sơ giáo viên</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Cơ sở vật chất</div>
+          </td>
+          <td>Trước khi hoạt động</td>
+          <td>
+            <strong>CẢNH BÁO:</strong> Nếu không có giấy phép hoạt động giáo dục/dạy nghề, cơ quan thuế có thể ấn định
+            thuế suất GTGT 10% cho doanh thu học phí.
+          </td>
+        </tr>
+        <tr>
+          <td>1.3</td>
+          <td><strong>Đăng ký Hoá đơn điện tử</strong></td>
+          <td>
+            Thực hiện theo NĐ 123/2020/NĐ-CP.<br>
+            <strong>Checklist:</strong><br>
+            <div class="checklist-item"><span class="checklist-box"></span> Tờ khai 01/ĐKTĐ-HĐĐT</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Hợp đồng NCC HĐĐT</div>
+            <div class="checklist-item"><span class="checklist-box"></span> Quyết định áp dụng HĐĐT</div>
+          </td>
+          <td>Trước khi xuất HĐ</td>
+          <td>
+            <strong>Lưu ý:</strong> Cấu hình sẵn mã thuế suất "KCT" (Không chịu thuế) cho dịch vụ đào tạo trên phần mềm
+            hóa đơn.
+          </td>
+        </tr>
+        <tr>
+          <td>1.4</td>
+          <td><strong>Đăng ký TK Ngân hàng</strong></td>
+          <td>
+            Mở TK công ty và thông báo với Sở KHĐT (nếu cần).<br>Giao dịch ≥ 20 triệu bắt buộc thanh toán qua NH.
+          </td>
+          <td>Ngay khi có ĐKKD</td>
+          <td>Ra ngân hàng làm thủ tục. Cần mang theo ĐKKD bản gốc, Con dấu, CCCD giám đốc.</td>
+        </tr>
+        <tr>
+          <td>1.5</td>
+          <td><strong>Nộp thuế Môn bài</strong></td>
+          <td>Kê khai và nộp lệ phí môn bài.</td>
+          <td>30/01 hàng năm</td>
+          <td>Nộp tờ khai lệ phí môn bài lần đầu. Các năm sau chỉ nộp tiền nếu không thay đổi vốn.</td>
+        </tr>
+        <tr>
+          <td>1.6</td>
+          <td><strong>Thiết lập HTKT TT133</strong></td>
+          <td>
+            Xây dựng danh mục tài khoản đặc thù.<br><strong>TK 154:</strong> Mở chi tiết theo Môn học/Lớp học (VD:
+            154.Covua, 154.Toan...)
+          </td>
+          <td>Ban đầu</td>
+          <td>Cài đặt phần mềm kế toán (MISA, Fast...). Khai báo danh mục VTHH, Đối tượng tập hợp chi phí.</td>
+        </tr>
+        <tr>
+          <td>1.7</td>
+          <td><strong>Xây dựng bộ mẫu hồ sơ</strong></td>
+          <td>9 loại mẫu: Phiếu đăng ký học, Hợp đồng đào tạo, Phiếu thu, Phiếu xuất kho, Bảng chấm công GV...</td>
+          <td>Ban đầu</td>
+          <td>Chuẩn hóa quy trình giấy tờ nội bộ để đảm bảo tính pháp lý khi quyết toán thuế.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 3 -->
+    <h2>PHẦN 3: GIAI ĐOẠN 2 – NGHIỆP VỤ HÀNG NGÀY</h2>
+
+    <h3>3A. NGHIỆP VỤ MUA VÀO</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nghiệp vụ</th>
+          <th>Mô tả &amp; Hạch toán</th>
+          <th>Lưu ý</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>2.1 Mua sách, tài liệu</strong></td>
+          <td>
+            - Sách dùng để dạy (TSCD/CCDC): Nợ 153, 211 / Có 111, 112, 331<br>
+            - Sách mua về để bán: Nợ 1561 / Có 111, 112, 331
+          </td>
+          <td>Phân biệt rõ mục đích sử dụng để hạch toán đúng tài khoản.</td>
+        </tr>
+        <tr>
+          <td><strong>2.2 Mua phụ liệu, VPP</strong></td>
+          <td>
+            - Mua VPP dùng văn phòng: Nợ 642<br>
+            - Mua phụ liệu cho lớp Mỹ thuật: Nợ 152 / 154
+          </td>
+          <td>Lưu giữ hóa đơn đỏ đầy đủ.</td>
+        </tr>
+        <tr>
+          <td><strong>2.3 Mua Phần mềm/App</strong></td>
+          <td>
+            - Mua license để bán lại: Nợ 156<br>
+            - Mua phần mềm dùng quản lý: Nợ 213 (TSCĐ vô hình) hoặc 242
+          </td>
+          <td>Kiểm tra hợp đồng bản quyền, license key.</td>
+        </tr>
+        <tr>
+          <td><strong>2.4 Chi phí vận hành</strong></td>
+          <td>Điện, nước, mạng, thuê nhà: Nợ 154 (phân bổ cho lớp), 642 (QLDN)</td>
+          <td>Hóa đơn điện nước, mạng mang tên công ty.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3B. NGHIỆP VỤ BÁN RA (Theo từng loại dịch vụ)</h3>
+
+    <h4>3B1: Dịch vụ Dạy học (Cờ vua, Toán, Anh, Mỹ thuật)</h4>
+    <ul>
+      <li><strong>2.5 Đăng ký học:</strong> Ký phiếu đăng ký/Hợp đồng với học viên.</li>
+      <li><strong>2.6 Thu học phí:</strong> Thu tiền (TK 111/112) -&gt; Xuất HĐĐT ghi <strong>KCT</strong>.</li>
+      <li><strong>2.7 Ghi nhận CP:</strong> Tập hợp chi phí GV, dụng cụ vào TK 154 (chi tiết theo lớp).</li>
+      <li><strong>2.8 Kết chuyển:</strong> Cuối kỳ kết chuyển giá vốn: Nợ 632 / Có 154.</li>
+    </ul>
+
+    <h4>3B2: Cho thuê phòng Workshop</h4>
+    <ul>
+      <li><strong>2.9 Ký HĐ:</strong> Ký hợp đồng thuê phòng (ngắn hạn/dài hạn).</li>
+      <li>
+        <strong>2.10 Thu tiền:</strong> Xuất hóa đơn GTGT <strong>10%</strong>. Hạch toán Nợ 111,112 / Có 5113, 33311.
+      </li>
+      <li><strong>2.11 Bàn giao:</strong> Biên bản bàn giao phòng và thiết bị sau khi thuê.</li>
+    </ul>
+
+    <h4>3B3 &amp; 3B4: Bán hàng (Sách, VPP, App)</h4>
+    <ul>
+      <li>
+        <strong>2.12 - 2.14 Bán hàng:</strong> Xuất hóa đơn GTGT (5% hoặc 10%). Ghi nhận doanh thu (TK 5111) và giá vốn
+        (TK 632).
+      </li>
+    </ul>
+
+    <h3>3C. NHÂN SỰ - TIỀN LƯƠNG</h3>
+    <table>
+      <tbody><tr>
+        <td><strong>2.15 Hồ sơ GV/NV</strong></td>
+        <td>GV Full-time: HĐLĐ, BHXH.<br>GV Part-time: Hợp đồng cộng tác viên + MST cá nhân + CCCD.</td>
+      </tr>
+      <tr>
+        <td><strong>2.16 Chấm công</strong></td>
+        <td>GV: Chấm theo giờ dạy (hạch toán TK 154 theo môn).<br>NV: Chấm công nhật (hạch toán TK 642).</td>
+      </tr>
+      <tr>
+        <td><strong>2.17 Khấu trừ thuế TNCN</strong></td>
+        <td>
+          Với GV cộng tác viên: Khấu trừ <strong>10%</strong> tại nguồn nếu chi trả <strong>≥ 2 triệu/lần</strong> (trừ
+          khi có cam kết 02/CK-TNCN).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2.18 Bảo hiểm</strong></td>
+        <td>
+          Chỉ bắt buộc đóng BHXH cho nhân viên ký HĐLĐ từ 1 tháng trở lên. GV Part-time khoán việc không bắt buộc.
+        </td>
+      </tr>
+    </tbody></table>
+
+    <h3>3D. NGÂN HÀNG &amp; TIỀN</h3>
+    <ul>
+      <li>
+        <strong>2.19 Quản lý học phí:</strong> Theo dõi chi tiết từng Học viên/Lớp học trên Excel hoặc phần mềm (Đã
+        nộp/Còn nợ).
+      </li>
+      <li><strong>2.20 Đối chiếu:</strong> Sổ quỹ tiền mặt và Sổ phụ ngân hàng phải được đối chiếu hàng ngày.</li>
+    </ul>
+
+    <!-- PHẦN 4 -->
+    <h2>PHẦN 4: GIAI ĐOẠN 3 – CÔNG VIỆC HÀNG THÁNG</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 10%">STT</th>
+          <th style="width: 40%">Công việc</th>
+          <th style="width: 25%">Hạn nộp/Hoàn thành</th>
+          <th style="width: 25%">Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3.1</td>
+          <td>Kê khai thuế GTGT</td>
+          <td>DN nhỏ nộp theo Quý</td>
+          <td>Nếu DT năm trước &gt;50 tỷ mới kê khai tháng</td>
+        </tr>
+        <tr>
+          <td>3.2</td>
+          <td>Kê khai thuế TNCN</td>
+          <td>Theo Quý (cùng kỳ GTGT)</td>
+          <td>Tổng hợp số thuế đã khấu trừ của GV, NV</td>
+        </tr>
+        <tr>
+          <td>3.3</td>
+          <td>Nộp tiền BHXH, BHYT</td>
+          <td>Ngày cuối cùng của tháng</td>
+          <td>Nộp qua phần mềm BHXH</td>
+        </tr>
+        <tr>
+          <td>3.4</td>
+          <td>Phân bổ CP trả trước (TK 242)</td>
+          <td>Cuối tháng</td>
+          <td>Giáo trình, công cụ dụng cụ dùng nhiều kỳ</td>
+        </tr>
+        <tr>
+          <td>3.5</td>
+          <td>Tập hợp CP &amp; Tính giá thành</td>
+          <td>Cuối tháng</td>
+          <td>Tính giá thành cho từng khóa học/môn học</td>
+        </tr>
+        <tr>
+          <td>3.6</td>
+          <td>Đối chiếu học phí</td>
+          <td>Cuối tháng</td>
+          <td>Đối chiếu với bộ phận tuyển sinh/lễ tân</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 5 -->
+    <h2>PHẦN 5: GIAI ĐOẠN 4 – KÊ KHAI THUẾ THEO QUÝ</h2>
+
+    <div class="alert-box alert-yellow">
+      <strong>⚠️ LƯU Ý ĐẶC BIỆT CÔNG TY GIÁO DỤC:</strong>
+      <ul>
+        <li>Hóa đơn dạy học (KCT) <strong>KHÔNG</strong> đưa vào bảng kê bán ra của tờ khai thuế GTGT.</li>
+        <li>
+          Chỉ kê khai trên tờ khai GTGT phần doanh thu <strong>CÓ</strong> thuế (Cho thuê phòng, Bán VPP, App...).
+        </li>
+        <li>
+          Thuế GTGT đầu vào dùng riêng cho dạy học (KCT) thì <strong>KHÔNG</strong> được khấu trừ (phải tính vào chi
+          phí).
+        </li>
+        <li>
+          Nếu dùng chung cho cả KCT và Có thuế (VD: tiền điện văn phòng chung) thì phải <strong>phân bổ</strong> thuế
+          GTGT đầu vào được khấu trừ theo tỷ lệ doanh thu.
+        </li>
+      </ul>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Mô tả</th>
+          <th>Hạn nộp (Q1, Q2, Q3, Q4)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>4.1 Kê khai GTGT Quý</strong></td>
+          <td>Chỉ kê khai phần chịu thuế (thuê phòng, bán hàng).</td>
+          <td rowspan="4" style="vertical-align: middle; text-align: center">
+            <strong>Q1:</strong> 30/04<br>
+            <strong>Q2:</strong> 31/07<br>
+            <strong>Q3:</strong> 31/10<br>
+            <strong>Q4:</strong> 31/01 (năm sau)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>4.2 Kê khai TNCN Quý</strong></td>
+          <td>Kê khai toàn bộ nhân viên, GV cộng tác viên đã khấu trừ thuế.</td>
+        </tr>
+        <tr>
+          <td><strong>4.3 Tạm nộp TNDN</strong></td>
+          <td>Tự tính và nộp tiền (không cần nộp tờ khai). Đảm bảo nộp đủ 80% số quyết toán năm.</td>
+        </tr>
+        <tr>
+          <td><strong>4.4 Kiểm tra HĐ</strong></td>
+          <td>Rà soát lại toàn bộ HĐ đầu ra, đảm bảo HĐ học phí ghi đúng "KCT".</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 6 -->
+    <h2>PHẦN 6: GIAI ĐOẠN 5 – QUYẾT TOÁN CUỐI NĂM</h2>
+    <p>Hạn chót cho toàn bộ các báo cáo dưới đây: <strong>31/03 năm sau</strong></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Bước</th>
+          <th>Công việc</th>
+          <th>Nội dung chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5.1</td>
+          <td><strong>Khoá sổ 31/12</strong></td>
+          <td>Kiểm kê quỹ tiền mặt, tồn kho VPP/Sách, tài sản cố định. Đối chiếu công nợ học viên, nhà cung cấp.</td>
+        </tr>
+        <tr>
+          <td>5.2</td>
+          <td><strong>Kết chuyển cuối năm</strong></td>
+          <td>
+            Thực hiện các bút toán kết chuyển doanh thu, chi phí xác định kết quả kinh doanh (TK 911).<br>Lưu ý: Doanh
+            thu KCT và DT Chịu thuế đều kết chuyển về 911.
+          </td>
+        </tr>
+        <tr>
+          <td>5.3</td>
+          <td><strong>Lập BCTC (TT133)</strong></td>
+          <td>
+            Lập Bảng cân đối kế toán (B01), Báo cáo KQKD (B02), Lưu chuyển tiền tệ (B03 - khuyến khích), Thuyết minh
+            BCTC (B09), Bảng cân đối TK (F01).
+          </td>
+        </tr>
+        <tr>
+          <td>5.4</td>
+          <td><strong>Quyết toán TNDN</strong></td>
+          <td>
+            Tờ khai 03/TNDN. <strong>Lưu ý:</strong> Doanh thu học phí KCT vẫn là doanh thu chịu thuế TNDN (chỉ miễn
+            GTGT, không miễn TNDN trừ khi có ưu đãi đặc biệt).
+          </td>
+        </tr>
+        <tr>
+          <td>5.5</td>
+          <td><strong>Quyết toán TNCN</strong></td>
+          <td>
+            Tờ khai 05/QTT-TNCN. Quyết toán thay cho NV ủy quyền. Kê khai danh sách GV cộng tác viên khấu trừ 10%.
+          </td>
+        </tr>
+        <tr>
+          <td>5.6</td>
+          <td><strong>Nộp hồ sơ</strong></td>
+          <td>Nộp qua hệ thống Thuế điện tử (eTax).</td>
+        </tr>
+        <tr>
+          <td>5.7</td>
+          <td><strong>Lưu trữ</strong></td>
+          <td>In sổ sách, chứng từ, BCTC đóng quyển. Lưu trữ tối thiểu 10 năm.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 7 -->
+    <h2>PHẦN 7: TIMELINE LỊCH KẾ TOÁN 12 THÁNG</h2>
+
+    <table class="timeline-table">
+      <tbody><tr class="timeline-row">
+        <th>Tháng 1</th>
+        <td>
+          - Nộp lệ phí Môn bài (Hạn 30/01).<br>
+          - Nộp tiền TNDN tạm tính Quý 4 năm trước (Hạn 31/01).<br>
+          - Nộp tờ khai GTGT, TNCN Quý 4 năm trước (Hạn 31/01).
+        </td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 2</th>
+        <td>- Lên kế hoạch tài chính cho các khóa học mới sau Tết.</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 3</th>
+        <td>
+          - <strong>CAO ĐIỂM:</strong> Hoàn thành và nộp Báo cáo tài chính, Quyết toán TNDN, TNCN năm trước (Hạn 31/03).
+        </td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 4</th>
+        <td>- Nộp tờ khai GTGT, TNCN, Tiền TNDN tạm tính Quý 1 (Hạn 30/04).</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 5-6</th>
+        <td>- Thu học phí các lớp Hè, Workshop mùa Hè.</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 7</th>
+        <td>- Nộp tờ khai GTGT, TNCN, Tiền TNDN tạm tính Quý 2 (Hạn 31/07).</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 8-9</th>
+        <td>- <strong>MÙA TỰU TRƯỜNG:</strong> Tập trung thu học phí, xuất hóa đơn đầu năm học mới.</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 10</th>
+        <td>- Nộp tờ khai GTGT, TNCN, Tiền TNDN tạm tính Quý 3 (Hạn 31/10).</td>
+      </tr>
+      <tr class="timeline-row">
+        <th>Tháng 11-12</th>
+        <td>
+          - Kiểm kê tài sản, kho quỹ cuối năm.<br>
+          - Rà soát công nợ, doanh thu, chi phí để chuẩn bị quyết toán.<br>
+          - Chốt sổ 31/12.
+        </td>
+      </tr>
+    </tbody></table>
+
+    <h3>Bảng tổng hợp hạn nộp tờ khai</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Loại tờ khai</th>
+          <th>Kỳ</th>
+          <th>Hạn nộp tờ khai</th>
+          <th>Hạn nộp tiền</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thuế Môn bài</td>
+          <td>Năm</td>
+          <td>30/01</td>
+          <td>30/01</td>
+          <td>Năm đầu nộp trong 30 ngày</td>
+        </tr>
+        <tr>
+          <td>GTGT &amp; TNCN</td>
+          <td>Quý</td>
+          <td>Ngày cuối tháng đầu quý sau</td>
+          <td>Cùng hạn tờ khai</td>
+          <td>30/04, 31/07, 31/10, 31/01</td>
+        </tr>
+        <tr>
+          <td>TNDN Tạm tính</td>
+          <td>Quý</td>
+          <td>(Không nộp tờ khai)</td>
+          <td>Ngày cuối tháng đầu quý sau</td>
+          <td>30/04, 31/07, 31/10, 31/01</td>
+        </tr>
+        <tr>
+          <td>Quyết toán TNDN/TNCN</td>
+          <td>Năm</td>
+          <td>31/03 năm sau</td>
+          <td>31/03 năm sau</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Báo cáo tài chính</td>
+          <td>Năm</td>
+          <td>31/03 năm sau</td>
+          <td>-</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 8 -->
+    <h2>PHẦN 8: CHECKLIST BỘ HỒ SƠ THEO LOẠI HOẠT ĐỘNG</h2>
+
+    <h3>8A. Checklist 1 Khóa học dạy học</h3>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu đăng ký học / Hợp đồng đào tạo</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Danh sách học viên lớp học</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Bảng điểm danh / Theo dõi buổi học</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu thu tiền học phí</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Hóa đơn điện tử (KCT)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Lịch phân công giảng dạy</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Bảng chấm công Giáo viên</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Bảng kê chi phí dụng cụ/tài liệu cho lớp</div>
+    <div class="checklist-item">
+      <span class="checklist-box"></span> Biên bản nghiệm thu khóa học (nếu dạy cho doanh nghiệp)
+    </div>
+
+    <h3>8B. Checklist 1 HĐ Thuê phòng Workshop</h3>
+    <div class="checklist-item"><span class="checklist-box"></span> Hợp đồng thuê phòng</div>
+    <div class="checklist-item">
+      <span class="checklist-box"></span> Biên bản bàn giao phòng/thiết bị (trước khi thuê)
+    </div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu thu tiền cọc (nếu có)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Biên bản nghiệm thu/trả phòng (sau khi thuê)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Xác nhận bồi thường hư hỏng (nếu có)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu thu tiền thuê</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Hóa đơn điện tử (10%)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Thanh lý hợp đồng</div>
+
+    <h3>8C. Checklist Bán VPP, Sách, Phụ liệu</h3>
+    <div class="checklist-item"><span class="checklist-box"></span> Hóa đơn đầu vào mua hàng</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu nhập kho</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Thẻ kho / Sổ chi tiết vật tư</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Đơn đặt hàng của khách (nếu bán sỉ)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu xuất kho</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Hóa đơn điện tử đầu ra (5% hoặc 10%)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu thu tiền</div>
+
+    <h3>8D. Checklist Bán Phần mềm/App</h3>
+    <div class="checklist-item"><span class="checklist-box"></span> Hợp đồng đại lý/mua bản quyền đầu vào</div>
+    <div class="checklist-item"><span class="checklist-box"></span> License key/Code kích hoạt</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Hợp đồng mua bán/cung cấp phần mềm cho khách</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Biên bản bàn giao/nghiệm thu cài đặt</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Hóa đơn điện tử đầu ra (10%)</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Phiếu thu / Báo có ngân hàng</div>
+    <div class="checklist-item"><span class="checklist-box"></span> Tài liệu hướng dẫn sử dụng (bàn giao)</div>
+
+    <!-- PHẦN 9 -->
+    <h2>PHẦN 9: HỆ THỐNG TÀI KHOẢN ĐẶC THÙ NGÀNH GIÁO DỤC (TT133)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%">Tài khoản</th>
+          <th style="width: 30%">Tên tài khoản</th>
+          <th style="width: 55%">Ghi chú đặc thù ngành Giáo dục</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TK 111, 112</strong></td>
+          <td>Tiền mặt, Tiền gửi NH</td>
+          <td>Thu học phí, chi tiêu vặt.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 131</strong></td>
+          <td>Phải thu khách hàng</td>
+          <td>Chi tiết theo từng Học viên/Phụ huynh/Đơn vị thuê phòng.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 1331</strong></td>
+          <td>Thuế GTGT được KT</td>
+          <td>
+            <strong>Lưu ý:</strong> Chỉ khấu trừ thuế đầu vào phục vụ cho hoạt động chịu thuế (Bán hàng, thuê phòng).
+          </td>
+        </tr>
+        <tr>
+          <td><strong>TK 152</strong></td>
+          <td>Nguyên liệu, vật liệu</td>
+          <td>
+            <strong>1521:</strong> Sách, tài liệu dạy học<br>
+            <strong>1522:</strong> Màu vẽ, giấy (Mỹ thuật)<br>
+            <strong>1523:</strong> Dụng cụ Cờ vua<br>
+            <strong>1524:</strong> Phụ liệu Toán tư duy<br>
+            <strong>1525:</strong> Vật tư tiêu hao khác
+          </td>
+        </tr>
+        <tr>
+          <td><strong>TK 153</strong></td>
+          <td>Công cụ dụng cụ</td>
+          <td>Bàn ghế, bảng, máy chiếu, máy tính...</td>
+        </tr>
+        <tr>
+          <td><strong>TK 154</strong></td>
+          <td>CP SXKD dở dang</td>
+          <td>
+            <strong>Mở chi tiết theo Môn/Lớp:</strong><br>
+            154.Covua | 154.Toan | 154.English | 154.Mythuat
+          </td>
+        </tr>
+        <tr>
+          <td><strong>TK 156</strong></td>
+          <td>Hàng hóa</td>
+          <td>Sách bán, VPP bán, App bán (hàng mua về để bán lại).</td>
+        </tr>
+        <tr>
+          <td><strong>TK 242</strong></td>
+          <td>Chi phí trả trước</td>
+          <td>Tiền thuê nhà trả trước, sửa chữa lớp học, mua bản quyền PM dùng nội bộ.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 331</strong></td>
+          <td>Phải trả người bán</td>
+          <td>Chi tiết theo NCC sách, VPP, chủ nhà.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 334</strong></td>
+          <td>Phải trả NLĐ</td>
+          <td>Lương Giáo viên, Nhân viên.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 3335</strong></td>
+          <td>Thuế TNCN</td>
+          <td>Khấu trừ thuế của GV, NV.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 511</strong></td>
+          <td>Doanh thu</td>
+          <td>
+            <strong>5111:</strong> DT bán hàng (Sách, VPP)<br>
+            <strong>5113:</strong> DT cung cấp dịch vụ (Học phí KCT, Thuê phòng 10%, App 10%)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>TK 632</strong></td>
+          <td>Giá vốn hàng bán</td>
+          <td>Giá vốn dịch vụ dạy học (kết chuyển từ 154), giá vốn hàng bán (từ 156).</td>
+        </tr>
+        <tr>
+          <td><strong>TK 642</strong></td>
+          <td>Chi phí QLDN</td>
+          <td>Lương bộ phận văn phòng, tiếp tân, điện nước văn phòng, khấu hao TSCĐ dùng chung.</td>
+        </tr>
+        <tr>
+          <td><strong>TK 911</strong></td>
+          <td>Xác định KQKD</td>
+          <td>Kết chuyển doanh thu, chi phí cuối kỳ.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PHẦN 10 -->
+    <h2>PHẦN 10: CẨM NANG PHÒNG TRÁNH SAI LẦM</h2>
+
+    <h3>10A. 12 Sai lầm phổ biến công ty Giáo dục</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%">#</th>
+          <th style="width: 25%">Sai lầm</th>
+          <th style="width: 30%">Hậu quả</th>
+          <th style="width: 40%">Cách phòng tránh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Xuất HĐ học phí có VAT 10%</td>
+          <td>Nộp thừa thuế, sai quy định</td>
+          <td>Chọn đúng mã "KCT" cho dịch vụ đào tạo.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Không có giấy phép GD</td>
+          <td>Bị truy thu thuế GTGT 10%</td>
+          <td>Đăng ký hoạt động GD với Sở GDĐT/LĐTBXH ngay.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Khấu trừ toàn bộ thuế đầu vào</td>
+          <td>Bị loại thuế đầu vào (xuất toán)</td>
+          <td>Phân bổ thuế GTGT đầu vào cho hoạt động chịu thuế và không chịu thuế.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Không mở TK 154 chi tiết</td>
+          <td>Không tính được lãi lỗ từng môn</td>
+          <td>Mở mã thống kê/tài khoản chi tiết cho từng môn học/khóa học.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Không khấu trừ 10% TNCN của GV CTV</td>
+          <td>Bị phạt thuế TNCN</td>
+          <td>Khấu trừ 10% nếu trả &gt;2tr/lần hoặc yêu cầu làm cam kết 02.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Hồ sơ GV thiếu bằng cấp</td>
+          <td>CP lương bị loại khi QT TNDN</td>
+          <td>Lưu đầy đủ bằng cấp, chứng chỉ chuyên môn của GV.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Thu chi tiền mặt &gt; 20 triệu</td>
+          <td>Không được trừ chi phí/khấu trừ</td>
+          <td>Thanh toán qua ngân hàng cho mọi hóa đơn &gt; 20tr.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Không theo dõi kho sách/VPP</td>
+          <td>Thất thoát hàng hóa</td>
+          <td>Kiểm kê kho định kỳ hàng tháng/quý.</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Gộp chung DT học phí và bán sách</td>
+          <td>Nhầm lẫn thuế suất</td>
+          <td>Tách riêng dòng trên hóa đơn hoặc xuất hóa đơn riêng.</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Quên nộp tờ khai quý</td>
+          <td>Phạt chậm nộp</td>
+          <td>Đặt lịch nhắc nhở các mốc 30/04, 31/07, 31/10, 31/01.</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Bán App không bản quyền</td>
+          <td>Rủi ro pháp lý cao</td>
+          <td>Ký hợp đồng đại lý chính thức với NCC phần mềm.</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Tạm nộp TNDN thấp (&lt;80%)</td>
+          <td>Phạt lãi chậm nộp</td>
+          <td>Ước tính sát lợi nhuận thực tế để nộp.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>10B. 3 Điều kiện chi phí được trừ thuế TNDN</h3>
+    <div class="checklist-item">
+      <span class="checklist-box"></span> <strong>1. Thực tế phát sinh:</strong> Chi phí phải liên quan trực tiếp đến
+      hoạt động giáo dục, kinh doanh của trung tâm.
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-box"></span> <strong>2. Có hóa đơn, chứng từ:</strong> Có hóa đơn đỏ (HĐĐT), hợp đồng,
+      phiếu chi, chứng từ thanh toán đầy đủ.
+    </div>
+    <div class="checklist-item">
+      <span class="checklist-box"></span> <strong>3. Thanh toán qua ngân hàng:</strong> Đối với các hóa đơn có tổng giá
+      trị thanh toán từ 20 triệu đồng trở lên.
+    </div>
+
+    <div class="flowchart">
+      QUY TRÌNH DÒNG CHẢY CÔNG VIỆC<br><br>
+      TIẾP NHẬN HỌC VIÊN → KÝ THỎA THUẬN/HĐ HỌC PHÍ → THU HỌC PHÍ (TK 111/112) → XUẤT HĐĐT (KCT)<br>
+      ↓<br>
+      TẬP HỢP CP THEO LỚP (TK 154) → KẾT CHUYỂN GIÁ VỐN (TK 632) → XÁC ĐỊNH KQKD (TK 911)
+    </div>
+
+    <div class="footer">© 2026 - Tài liệu hướng dẫn kế toán nội bộ - Lưu hành nội bộ</div>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
